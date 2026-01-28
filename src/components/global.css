@@ -1,0 +1,82 @@
+/* AntigravityScene.css */
+.antigravity-container {
+  width: 100vw;
+  height: 100vh;
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: -1;
+  /* Deep Dark Green to Black gradient base */
+  background: linear-gradient(to bottom, #ffffffc8, #ffffffcd); 
+  overflow: hidden;
+}
+
+/* The Glow Layer sits on top of the background but behind particles */
+.glow-layer {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none; /* Let mouse pass through to canvas */
+  mix-blend-mode: screen; /* Makes the glow look like light adding up */
+}
+
+
+/* --- NEW FLOATING LAYER --- */
+.floating-icons-container {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 10; /* Above the canvas/glow */
+  pointer-events: none; /* Let clicks pass through to the background */
+}
+
+.floating-icon {
+  position: absolute;
+  width: 350px; /* Adjust size as needed */
+  height: auto;
+  filter: drop-shadow(0px 10px 20px rgba(0,0,0,0.5)); /* Nice 3D shadow */
+  animation: float ease-in-out infinite;
+}
+
+/* Positioning & Animation Timing */
+
+/* 1. Bell (Top Left) */
+.icon-bell {
+  top: 6%;
+  left: 16%;
+  animation-duration: 6s; /* Slow float */
+}
+
+/* 2. Student (Bottom Left) */
+.icon-student {
+  bottom: 5%;
+  left: 5%;
+  animation-duration: 7s; 
+  animation-delay: 1s; /* Offset so they don't move together */
+}
+
+/* 3. Announcement (Right Mid) */
+.icon-announcement {
+  top: 30%;
+  right: 5%;
+  transform: translateY(-50%); /* Center vertically */
+  animation-duration: 5.5s;
+  animation-delay: 2s;
+}
+
+/* The Levitation Animation */
+@keyframes float {
+  0% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-20px); /* Move up 20px */
+  }
+  100% {
+    transform: translateY(0px);
+  }
+}
